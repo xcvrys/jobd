@@ -1,4 +1,17 @@
-# Jobd - AI-Powered Job Deamon
+# <img src="images/Vector.svg" alt="Jobd Logo" height="32" valign="middle"> AI-Powered Job Deamon
+
+<table width="100%">
+  <tr>
+    <td align="center" width="33%"><b>Actions Feed</b></td>
+    <td align="center" width="33%"><b>Coding Scraper</b></td>
+    <td align="center" width="33%"><b>Job Details</b></td>
+  </tr>
+  <tr>
+    <td><img src="images/actions_feed.jpg" alt="Actions Feed" width="100%"></td>
+    <td><img src="images/coding_scraper.jpg" alt="Coding Scraper" width="100%"></td>
+    <td><img src="images/job_details.jpg" alt="Job Details" width="100%"></td>
+  </tr>
+</table>
 
 ## What is this project about?
 
