@@ -1,0 +1,45 @@
+x-shared-environment: &shared-env
+  FRONTEND_PORT: 3001
+  BACKEND_PORT: 3000
+  REDIS_PORT: 6379
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: sh -c "redis-server --port $$REDIS_PORT"
+    environment:
+      <<: *shared-env
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    volumes:
+      - ./data:/data
+    environment:
+      <<: *shared-env
+      CORS_ORIGIN: http://localhost:${FRONTEND_PORT:-3001}
+      CONFIG_PATH: /data/config.json
+      DB_PATH: /data/jobd.db
+      LOG_PATH: /data/logs/jobd.log
+    restart: unless-stopped
+    depends_on:
+      - redis
+    # Uncomment the line below to install additional npm packages dynamically at startup without rebuilding the image:
+    # command: sh -c "cd /app/nodejs && npm install your-package-name && cd /app && jobd"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    environment:
+      <<: *shared-env
+      CORS_ORIGIN: http://localhost:${FRONTEND_PORT:-3001}
+    ports:
+      - "${FRONTEND_PORT:-3001}:${FRONTEND_PORT:-3001}"
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+volumes: {}
