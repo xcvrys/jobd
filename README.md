@@ -1,4 +1,7 @@
-# <img src="images/Vector.svg" alt="Jobd Logo" height="32" valign="middle"> AI-Powered Job Deamon
+<p align="center">
+  <img src="images/Vector.svg" alt="Jobd Logo" style="width: 200px; aspect-ratio: 68 / 16;">
+</p>
+<h1 align="center">AI-Powered Job Deamon</h1>
 
 <table width="100%">
   <tr>
